@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+/Dataset/
+/processed/
+/runs/
+/experiments/
+/external/
+*.npy
+*.npz
+*.bvh
+*.pt
+*.pth
+*.safetensors
