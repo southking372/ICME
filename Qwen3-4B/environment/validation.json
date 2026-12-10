@@ -1,0 +1,14 @@
+{
+  "scope": "Archive deployment only; no new full training or full model extraction",
+  "new_gpu_validation_stopped_by_user": true,
+  "no_new_gpu_work_launched_after_user_instruction": true,
+  "full_training_on_5090": false,
+  "full_extraction_on_5090": false,
+  "import_log": "IMPORT_PASS 2\n",
+  "checks": {
+    "checkpoint_relocation_tensors_identical": true,
+    "small_head_smoke_pass_record_exists": true
+  },
+  "historical_tests": "H100 formal runs and archived full-length/batch stress tests remain primary model execution evidence.",
+  "notes": "A brief four-head smoke had already been launched before the stop instruction and was finished by the first process check. It is not a new formal experiment or full-pipeline migration validation. No further GPU work is launched."
+}

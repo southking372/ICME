@@ -1,0 +1,146 @@
+{
+  "scope": "Qwen3-4B only in main_* figures; discussion_only_* confined to final chapter",
+  "sources": {
+    "evidence/stage1_results.json": "36d058c5a12022ede32fc8123138e4c6adb1ef81e3716e253f688ee825602b6b",
+    "evidence/stage2_results.json": "2c5dadb533d98d9d3c90daf1cfbb16808b156cf69f75511589345ae9c95544e0",
+    "evidence/probe_rows.json": "972bb5220748afbf9f8b53683c1a003004efd0bdfc9232786c4b39af9daac50d",
+    "evidence/results_audit.json": "aa155ed9549450205f856e24ffa8f4f2e8ec377072a292e55b011f449bccbc4a",
+    "evidence/discussion_old_qwen35_l24_rows.json": "db138aeb6bc8cd643a0deb477aaa4a1b01107ae71f68955a189bceecab765305",
+    "evidence/discussion_qwen3_06b_summary.json": "55858e999fa64deb11a044ea2e393a2f55c05887655c945c8b00adae65968701"
+  },
+  "figures": [
+    {
+      "id": "main_01_stage1_learning",
+      "files": [
+        "figures/main_01_stage1_learning.png",
+        "figures/main_01_stage1_learning.svg"
+      ],
+      "caption": "Stage1逐轮训练及验证答案CE。训练值为microbatch loss平均，验证分别按答案token汇总；task-macro是两类token CE的等权平均，不能将训练/验证的差额直接解释为泛化间隙。选择第8轮。",
+      "notes": "One upstream seed (42); no uncertainty band.",
+      "source_files": [
+        "evidence/stage1_results.json"
+      ]
+    },
+    {
+      "id": "main_02_sensor_masking",
+      "files": [
+        "figures/main_02_sensor_masking.png",
+        "figures/main_02_sensor_masking.svg"
+      ],
+      "caption": "每类固定64条验证QA的正常输入与遮蔽全部数值观测后的答案token CE；纵轴为对数。遮蔽导致loss增加，支持模型利用传感器输入，但不能证明因果情绪推理或语义忠实性。",
+      "notes": "These 64-QA clean losses are not the full 3,000-QA per-task validation losses. No model selection uses this diagnostic.",
+      "source_files": [
+        "evidence/stage1_results.json"
+      ]
+    },
+    {
+      "id": "main_03_stage2_learning",
+      "files": [
+        "figures/main_03_stage2_learning.png",
+        "figures/main_03_stage2_learning.svg"
+      ],
+      "caption": "Stage2完整50点片段分类。训练loss与验证指标分面显示；最佳checkpoint由第9轮VAL macro-F1选中，第10轮训练loss下降而VAL F1回落。此图没有stage2独立TEST指标。",
+      "notes": "Single upstream seed; 3,080 training clips and 280 validation clips. Loss weights are inverse-frequency but equal on this balanced training split.",
+      "source_files": [
+        "evidence/stage2_results.json"
+      ]
+    },
+    {
+      "id": "main_04_layer_selection",
+      "files": [
+        "figures/main_04_layer_selection.png",
+        "figures/main_04_layer_selection.svg"
+      ],
+      "caption": "每层9个选层用验证结果：3种冻结骨架×种子42–44。点形区分骨架，横线为9项等权均值；L27均值60.21%最高。不是TEST结果，点也不是独立数据划分。",
+      "notes": "No error bars: all nine validation outcomes are shown. Fusion training seeds 45–51 do not participate in layer selection.",
+      "source_files": [
+        "evidence/probe_rows.json",
+        "evidence/results_audit.json"
+      ]
+    },
+    {
+      "id": "main_05_fusion_trajectories",
+      "files": [
+        "figures/main_05_fusion_trajectories.png",
+        "figures/main_05_fusion_trajectories.svg"
+      ],
+      "caption": "12组融合头的完整60轮轨迹。左列VAL、右列TEST；曲线为种子42–51的逐轮均值，阴影为样本标准差（ddof=1），不是置信区间。TEST轨迹仅作诊断，不用于选层或选轮。",
+      "notes": "The epoch-wise mean TEST trajectory is not the same as the mean TEST score at each seed’s individually VAL-selected epoch.",
+      "source_files": [
+        "evidence/probe_rows.json",
+        "evidence/results_audit.json"
+      ]
+    },
+    {
+      "id": "main_06_final_test",
+      "files": [
+        "figures/main_06_final_test.png",
+        "figures/main_06_final_test.svg"
+      ],
+      "caption": "每层、每骨架10个融合头种子的VAL选轮后TEST macro-F1均值；误差条为样本标准差（ddof=1）。L27为验证选中层，不能根据此TEST图改选层。",
+      "notes": "Error bars describe seed variability on one fixed subject split, not uncertainty over unseen subject populations.",
+      "source_files": [
+        "evidence/probe_rows.json",
+        "evidence/results_audit.json"
+      ]
+    },
+    {
+      "id": "discussion_only_07_cross_model",
+      "files": [
+        "figures/discussion_only_07_cross_model.png",
+        "figures/discussion_only_07_cross_model.svg"
+      ],
+      "caption": "仅最后讨论章：旧Qwen3.5-4B L24、新Qwen3-4B L27及Qwen3-0.6B L19的VAL选轮后TEST均值±样本标准差（各10融合种子）。同时改变模型、alignment配方、窗口与更新预算，不能归因于单一因素。",
+      "notes": "Selection scope also differs: old layer selection used BERD+KDAE; newer selections use BERD only. These are not matched one-factor ablations.",
+      "source_files": [
+        "evidence/discussion_old_qwen35_l24_rows.json",
+        "evidence/discussion_qwen3_06b_summary.json",
+        "evidence/results_audit.json"
+      ]
+    }
+  ],
+  "original_sources": [
+    {
+      "file": "stage1_results.json",
+      "original_source": "D:\\icme27\\out\\berd_qwen3_4b_stage1_mixed300k_20261204\\993686_results.json",
+      "sha256": "36d058c5a12022ede32fc8123138e4c6adb1ef81e3716e253f688ee825602b6b",
+      "bytes": 24917
+    },
+    {
+      "file": "stage2_results.json",
+      "original_source": "D:\\icme27\\out\\berd_qwen3_4b_stage2_fullclip_20261205\\1002732_results.json",
+      "sha256": "2c5dadb533d98d9d3c90daf1cfbb16808b156cf69f75511589345ae9c95544e0",
+      "bytes": 20752
+    },
+    {
+      "file": "probe_rows.json",
+      "original_source": "D:\\icme27\\out\\berd_frozen_layerprobe_20261205\\all_results.json",
+      "sha256": "972bb5220748afbf9f8b53683c1a003004efd0bdfc9232786c4b39af9daac50d",
+      "bytes": 2469178
+    },
+    {
+      "file": "probe_summary.json",
+      "original_source": "D:\\icme27\\out\\berd_frozen_layerprobe_20261205\\summary.json",
+      "sha256": "dab9a537e31a368d5a8b7b2ef732080e5f954f0f5d4459b69a424a826513edad",
+      "bytes": 1828
+    },
+    {
+      "file": "discussion_old_qwen35_l24_rows.json",
+      "original_source": "D:\\icme27\\out\\berd_frozen_layerprobe_20261205\\old_q34_results.json",
+      "sha256": "db138aeb6bc8cd643a0deb477aaa4a1b01107ae71f68955a189bceecab765305",
+      "bytes": 616541
+    },
+    {
+      "file": "discussion_qwen3_06b_summary.json",
+      "original_source": "D:\\icme27\\out\\berd_qwen3_06b_layerprobe_20261206\\summary.json",
+      "sha256": "55858e999fa64deb11a044ea2e393a2f55c05887655c945c8b00adae65968701",
+      "bytes": 2315
+    },
+    {
+      "file": "results_audit.json",
+      "original_source": "D:\\icme27\\out\\final_qwen3_4b_report\\results_audit.json",
+      "sha256": "aa155ed9549450205f856e24ffa8f4f2e8ec377072a292e55b011f449bccbc4a",
+      "bytes": 715565
+    }
+  ]
+}

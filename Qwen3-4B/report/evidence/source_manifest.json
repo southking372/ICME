@@ -1,0 +1,44 @@
+[
+  {
+    "file": "stage1_results.json",
+    "original_source": "D:\\icme27\\out\\berd_qwen3_4b_stage1_mixed300k_20261204\\993686_results.json",
+    "sha256": "36d058c5a12022ede32fc8123138e4c6adb1ef81e3716e253f688ee825602b6b",
+    "bytes": 24917
+  },
+  {
+    "file": "stage2_results.json",
+    "original_source": "D:\\icme27\\out\\berd_qwen3_4b_stage2_fullclip_20261205\\1002732_results.json",
+    "sha256": "2c5dadb533d98d9d3c90daf1cfbb16808b156cf69f75511589345ae9c95544e0",
+    "bytes": 20752
+  },
+  {
+    "file": "probe_rows.json",
+    "original_source": "D:\\icme27\\out\\berd_frozen_layerprobe_20261205\\all_results.json",
+    "sha256": "972bb5220748afbf9f8b53683c1a003004efd0bdfc9232786c4b39af9daac50d",
+    "bytes": 2469178
+  },
+  {
+    "file": "probe_summary.json",
+    "original_source": "D:\\icme27\\out\\berd_frozen_layerprobe_20261205\\summary.json",
+    "sha256": "dab9a537e31a368d5a8b7b2ef732080e5f954f0f5d4459b69a424a826513edad",
+    "bytes": 1828
+  },
+  {
+    "file": "discussion_old_qwen35_l24_rows.json",
+    "original_source": "D:\\icme27\\out\\berd_frozen_layerprobe_20261205\\old_q34_results.json",
+    "sha256": "db138aeb6bc8cd643a0deb477aaa4a1b01107ae71f68955a189bceecab765305",
+    "bytes": 616541
+  },
+  {
+    "file": "discussion_qwen3_06b_summary.json",
+    "original_source": "D:\\icme27\\out\\berd_qwen3_06b_layerprobe_20261206\\summary.json",
+    "sha256": "55858e999fa64deb11a044ea2e393a2f55c05887655c945c8b00adae65968701",
+    "bytes": 2315
+  },
+  {
+    "file": "results_audit.json",
+    "original_source": "D:\\icme27\\out\\final_qwen3_4b_report\\results_audit.json",
+    "sha256": "aa155ed9549450205f856e24ffa8f4f2e8ec377072a292e55b011f449bccbc4a",
+    "bytes": 715565
+  }
+]

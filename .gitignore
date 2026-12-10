@@ -11,3 +11,18 @@ __pycache__/
 *.pt
 *.pth
 *.safetensors
+
+# Large experiment artifacts and credentials
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.npy
+*.tar
+*.tar.gz
+*.zip
+__pycache__/
+*.pyc
+.env
+*.pem
+*.key

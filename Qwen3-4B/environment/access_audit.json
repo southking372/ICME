@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-06T11:26:37.686314+00:00",
+  "root": "/data0/haoxiang/icme",
+  "directories_checked": 2681,
+  "files_checked": 25923,
+  "parents": {
+    "/": "0o755",
+    "/data0": "0o777",
+    "/data0/haoxiang": "0o775",
+    "/data0/haoxiang/icme": "0o755"
+  },
+  "others_read_and_traverse": true,
+  "other_user_write_to_package": false,
+  "invalid_paths": [],
+  "method": "POSIX owner/group/other mode audit; symlinks not followed",
+  "separate_account_read_test": false,
+  "separate_account_limit": "sudo -n -u nobody requires a password; no other-user credentials used. Mode verification is not a second-account execution test."
+}

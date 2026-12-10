@@ -1,0 +1,14 @@
+{
+  "python": "3.12",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.9.1+cu128",
+  "transformers": "5.14.0",
+  "chronos_vendor": "2.3.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "accelerate": "1.16.0",
+  "safetensors": "0.8.0",
+  "threadpoolctl": "3.8.0",
+  "source": "Original HPC environment inspected during this archive session; no new GPU run required"
+}

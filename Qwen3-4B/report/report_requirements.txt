@@ -1,0 +1,6 @@
+# Optional: rebuild report figures/HTML; unrelated to training runtime.
+matplotlib==3.11.2
+numpy==2.5.5
+Markdown==3.11.4
+Pillow==13.0.0
+PyMuPDF==2.2

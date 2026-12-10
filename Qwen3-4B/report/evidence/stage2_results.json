@@ -1,0 +1,1050 @@
+{
+  "recipe": {
+    "mode": "classify",
+    "data": "/data/user/hfan870/icme27_llm/tstm_formal_20261128/bundle",
+    "dataset": "berd",
+    "output": "/data/user/hfan870/icme27_llm/berd_qwen3_4b_stage2_fullclip_20261205/runs/1002732_classify",
+    "alignment": "/data/user/hfan870/icme27_llm/berd_qwen3_4b_stage1_mixed300k_20261204/runs/993686_align/adapter.pt",
+    "task_only": false,
+    "projector_lr": null,
+    "defer_test": true,
+    "run_label": "",
+    "llm": "/data/user/hfan870/icme27_llm/models/Qwen3-4B",
+    "llm_kind": "auto",
+    "chronos": "/data/user/hfan870/icme27_llm/models/chronos-t5-large-tstm",
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "epochs": 10,
+    "resume_align": null,
+    "early_stop_patience": 3,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.002,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "max_length": 8192,
+    "align_min_points": 5,
+    "align_max_points": 50,
+    "qa_types": "summary",
+    "alignment_qa_cache": null,
+    "align_val_metric": "token_loss",
+    "align_sensor_check": 0,
+    "window_points": 50,
+    "stride": 50,
+    "seed": 42,
+    "checkpointing": true,
+    "max_steps": 0,
+    "limit_clips": 0,
+    "shuffle_buffer": 3080,
+    "overwrite": false,
+    "channels": [
+      "pelvis_lateral",
+      "pelvis_height",
+      "pelvis_forward",
+      "pelvis_yaw",
+      "pelvis_speed",
+      "trunk_lean",
+      "trunk_inclination",
+      "trunk_lateral_lean",
+      "neck_forward_inclination",
+      "neck_lateral_inclination",
+      "head_torso_forward",
+      "head_torso_lateral",
+      "left_ankle_height",
+      "left_ankle_pelvis_forward",
+      "left_hand_speed",
+      "left_upper_arm_elevation",
+      "left_arm_forward_inclination",
+      "left_arm_outward_inclination",
+      "left_thigh_forward_inclination",
+      "left_thigh_outward_inclination",
+      "left_elbow_flex",
+      "left_knee_flex",
+      "left_hand_head_distance",
+      "left_hand_head_distance_norm",
+      "left_hand_head_forward",
+      "left_hand_head_height",
+      "left_hand_chest_distance",
+      "left_hand_chest_distance_norm",
+      "left_hand_chest_forward",
+      "left_hand_chest_height",
+      "left_hand_midline",
+      "left_wrist_opposite_elbow",
+      "left_wrist_same_knee",
+      "right_ankle_height",
+      "right_ankle_pelvis_forward",
+      "right_hand_speed",
+      "right_upper_arm_elevation",
+      "right_arm_forward_inclination",
+      "right_arm_outward_inclination",
+      "right_thigh_forward_inclination",
+      "right_thigh_outward_inclination",
+      "right_elbow_flex",
+      "right_knee_flex",
+      "right_hand_head_distance",
+      "right_hand_head_distance_norm",
+      "right_hand_head_forward",
+      "right_hand_head_height",
+      "right_hand_chest_distance",
+      "right_hand_chest_distance_norm",
+      "right_hand_chest_forward",
+      "right_hand_chest_height",
+      "right_hand_midline",
+      "right_wrist_opposite_elbow",
+      "right_wrist_same_knee",
+      "hand_gap_m",
+      "hand_gap",
+      "stance_width_m",
+      "stance_width",
+      "ankle_fore_aft_order",
+      "elbow_gap",
+      "knee_gap"
+    ],
+    "classes": [
+      "happiness",
+      "sadness",
+      "surprise",
+      "anger",
+      "disgust",
+      "fear",
+      "neutral"
+    ],
+    "ruleset": "0.11-pilot",
+    "signature": "0e2c6158ac40334be68f2cd725e1449c94646c255e7afe21e90352eda985e8e0",
+    "initial_classifier_sha256": "cc16b3d56fab93cfff1bffe0b171aa320a11d35a3c91f7d1d393ccf344913c2e",
+    "initialization": "aligned",
+    "boundary_policy": "stage_default",
+    "template_sha256": "3a50545673ee520c021e8333e5ac75a92ae42541fdb86cfec8c9a7cb15bf7a61",
+    "token_preflight": {
+      "train": {
+        "examples": 3080,
+        "max_tokens": 5094
+      },
+      "val": {
+        "examples": 280,
+        "max_tokens": 5065
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "step": 97,
+      "train_loss": 2.1265540671038936,
+      "validation": {
+        "accuracy": 0.16071428571428573,
+        "macro_f1": 0.08164431876242181,
+        "per_class_f1": {
+          "happiness": 0.046511627906976744,
+          "sadness": 0.17647058823529413,
+          "surprise": 0.0,
+          "anger": 0.2716049382716049,
+          "disgust": 0.0,
+          "fear": 0.07692307692307693,
+          "neutral": 0.0
+        },
+        "confusion": [
+          [
+            1,
+            2,
+            0,
+            37,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            31,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            24,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            33,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            0,
+            27,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            15,
+            0,
+            23,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            9,
+            0,
+            28,
+            0,
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "step": 194,
+      "train_loss": 1.888688783521776,
+      "validation": {
+        "accuracy": 0.2,
+        "macro_f1": 0.12502478543565512,
+        "per_class_f1": {
+          "happiness": 0.30708661417322836,
+          "sadness": 0.13157894736842105,
+          "surprise": 0.0,
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.2222222222222222,
+          "neutral": 0.21428571428571427
+        },
+        "confusion": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            34,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            27,
+            7,
+            0,
+            0,
+            0,
+            4,
+            2
+          ],
+          [
+            37,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            27,
+            9,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            23,
+            7,
+            0,
+            0,
+            0,
+            6,
+            4
+          ],
+          [
+            27,
+            7,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "step": 291,
+      "train_loss": 1.7259007744974904,
+      "validation": {
+        "accuracy": 0.3107142857142857,
+        "macro_f1": 0.23084319602394482,
+        "per_class_f1": {
+          "happiness": 0.41379310344827586,
+          "sadness": 0.0,
+          "surprise": 0.13043478260869565,
+          "anger": 0.0,
+          "disgust": 0.22641509433962265,
+          "fear": 0.38372093023255816,
+          "neutral": 0.46153846153846156
+        },
+        "confusion": [
+          [
+            18,
+            0,
+            1,
+            1,
+            3,
+            4,
+            13
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            20,
+            17
+          ],
+          [
+            4,
+            0,
+            3,
+            0,
+            3,
+            29,
+            1
+          ],
+          [
+            12,
+            2,
+            1,
+            0,
+            0,
+            16,
+            9
+          ],
+          [
+            6,
+            0,
+            1,
+            1,
+            6,
+            21,
+            5
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            33,
+            5
+          ],
+          [
+            3,
+            1,
+            0,
+            0,
+            0,
+            9,
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 4,
+      "step": 388,
+      "train_loss": 1.5903734083299512,
+      "validation": {
+        "accuracy": 0.3892857142857143,
+        "macro_f1": 0.3647492919771033,
+        "per_class_f1": {
+          "happiness": 0.5,
+          "sadness": 0.18518518518518517,
+          "surprise": 0.47191011235955055,
+          "anger": 0.22535211267605634,
+          "disgust": 0.2916666666666667,
+          "fear": 0.4186046511627907,
+          "neutral": 0.4605263157894737
+        },
+        "confusion": [
+          [
+            15,
+            1,
+            5,
+            4,
+            0,
+            1,
+            14
+          ],
+          [
+            0,
+            5,
+            5,
+            1,
+            0,
+            3,
+            26
+          ],
+          [
+            0,
+            1,
+            21,
+            6,
+            0,
+            5,
+            7
+          ],
+          [
+            3,
+            5,
+            2,
+            8,
+            0,
+            7,
+            15
+          ],
+          [
+            0,
+            0,
+            9,
+            8,
+            7,
+            10,
+            6
+          ],
+          [
+            1,
+            1,
+            7,
+            3,
+            1,
+            18,
+            9
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            35
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 5,
+      "step": 485,
+      "train_loss": 1.5109904801690732,
+      "validation": {
+        "accuracy": 0.3607142857142857,
+        "macro_f1": 0.31682717376770303,
+        "per_class_f1": {
+          "happiness": 0.575,
+          "sadness": 0.34375,
+          "surprise": 0.35294117647058826,
+          "anger": 0.043478260869565216,
+          "disgust": 0.4411764705882353,
+          "fear": 0.3684210526315789,
+          "neutral": 0.09302325581395349
+        },
+        "confusion": [
+          [
+            23,
+            7,
+            2,
+            1,
+            6,
+            1,
+            0
+          ],
+          [
+            1,
+            22,
+            0,
+            0,
+            12,
+            5,
+            0
+          ],
+          [
+            1,
+            5,
+            9,
+            1,
+            14,
+            10,
+            0
+          ],
+          [
+            8,
+            15,
+            0,
+            1,
+            14,
+            1,
+            1
+          ],
+          [
+            2,
+            3,
+            0,
+            0,
+            30,
+            5,
+            0
+          ],
+          [
+            0,
+            11,
+            0,
+            2,
+            13,
+            14,
+            0
+          ],
+          [
+            5,
+            25,
+            0,
+            1,
+            7,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 6,
+      "step": 582,
+      "train_loss": 1.3073424028111742,
+      "validation": {
+        "accuracy": 0.4142857142857143,
+        "macro_f1": 0.39474084333607223,
+        "per_class_f1": {
+          "happiness": 0.5569620253164557,
+          "sadness": 0.3695652173913043,
+          "surprise": 0.4583333333333333,
+          "anger": 0.125,
+          "disgust": 0.30985915492957744,
+          "fear": 0.46153846153846156,
+          "neutral": 0.4819277108433735
+        },
+        "confusion": [
+          [
+            22,
+            2,
+            6,
+            2,
+            2,
+            1,
+            5
+          ],
+          [
+            2,
+            17,
+            3,
+            0,
+            3,
+            3,
+            12
+          ],
+          [
+            2,
+            5,
+            22,
+            0,
+            3,
+            8,
+            0
+          ],
+          [
+            6,
+            11,
+            4,
+            3,
+            7,
+            5,
+            4
+          ],
+          [
+            5,
+            0,
+            11,
+            2,
+            11,
+            10,
+            1
+          ],
+          [
+            0,
+            7,
+            7,
+            1,
+            3,
+            21,
+            1
+          ],
+          [
+            2,
+            10,
+            3,
+            0,
+            2,
+            3,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 7,
+      "step": 679,
+      "train_loss": 1.103017101504586,
+      "validation": {
+        "accuracy": 0.4142857142857143,
+        "macro_f1": 0.4102633102554372,
+        "per_class_f1": {
+          "happiness": 0.4444444444444444,
+          "sadness": 0.37362637362637363,
+          "surprise": 0.4745762711864407,
+          "anger": 0.2028985507246377,
+          "disgust": 0.3711340206185567,
+          "fear": 0.43373493975903615,
+          "neutral": 0.5714285714285714
+        },
+        "confusion": [
+          [
+            14,
+            1,
+            2,
+            9,
+            6,
+            2,
+            6
+          ],
+          [
+            1,
+            17,
+            1,
+            0,
+            7,
+            1,
+            13
+          ],
+          [
+            1,
+            6,
+            14,
+            3,
+            9,
+            7,
+            0
+          ],
+          [
+            4,
+            10,
+            1,
+            7,
+            7,
+            4,
+            7
+          ],
+          [
+            2,
+            3,
+            0,
+            6,
+            18,
+            10,
+            1
+          ],
+          [
+            0,
+            7,
+            1,
+            3,
+            8,
+            18,
+            3
+          ],
+          [
+            1,
+            7,
+            0,
+            1,
+            2,
+            1,
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 8,
+      "step": 776,
+      "train_loss": 0.7733873062513091,
+      "validation": {
+        "accuracy": 0.38571428571428573,
+        "macro_f1": 0.3832496424438201,
+        "per_class_f1": {
+          "happiness": 0.4935064935064935,
+          "sadness": 0.3458646616541353,
+          "surprise": 0.4067796610169492,
+          "anger": 0.21333333333333335,
+          "disgust": 0.23728813559322035,
+          "fear": 0.4383561643835616,
+          "neutral": 0.5476190476190477
+        },
+        "confusion": [
+          [
+            19,
+            4,
+            2,
+            6,
+            3,
+            0,
+            6
+          ],
+          [
+            1,
+            23,
+            1,
+            3,
+            1,
+            2,
+            9
+          ],
+          [
+            4,
+            12,
+            12,
+            4,
+            3,
+            5,
+            0
+          ],
+          [
+            6,
+            18,
+            1,
+            8,
+            1,
+            1,
+            5
+          ],
+          [
+            6,
+            8,
+            2,
+            9,
+            7,
+            8,
+            0
+          ],
+          [
+            0,
+            15,
+            1,
+            4,
+            3,
+            16,
+            1
+          ],
+          [
+            1,
+            13,
+            0,
+            1,
+            1,
+            1,
+            23
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 9,
+      "step": 873,
+      "train_loss": 0.4035114475852483,
+      "validation": {
+        "accuracy": 0.45714285714285713,
+        "macro_f1": 0.45193750859866716,
+        "per_class_f1": {
+          "happiness": 0.575,
+          "sadness": 0.4444444444444444,
+          "surprise": 0.4444444444444444,
+          "anger": 0.21212121212121213,
+          "disgust": 0.43037974683544306,
+          "fear": 0.45977011494252873,
+          "neutral": 0.5974025974025974
+        },
+        "confusion": [
+          [
+            23,
+            4,
+            1,
+            4,
+            3,
+            1,
+            4
+          ],
+          [
+            1,
+            24,
+            2,
+            3,
+            2,
+            3,
+            5
+          ],
+          [
+            4,
+            5,
+            14,
+            1,
+            8,
+            8,
+            0
+          ],
+          [
+            7,
+            12,
+            1,
+            7,
+            3,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            2,
+            4,
+            17,
+            9,
+            0
+          ],
+          [
+            0,
+            8,
+            3,
+            4,
+            5,
+            20,
+            0
+          ],
+          [
+            1,
+            11,
+            0,
+            3,
+            1,
+            1,
+            23
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 10,
+      "step": 970,
+      "train_loss": 0.18590088213564127,
+      "validation": {
+        "accuracy": 0.43214285714285716,
+        "macro_f1": 0.4299219411855354,
+        "per_class_f1": {
+          "happiness": 0.5333333333333333,
+          "sadness": 0.4444444444444444,
+          "surprise": 0.4375,
+          "anger": 0.19718309859154928,
+          "disgust": 0.3291139240506329,
+          "fear": 0.45454545454545453,
+          "neutral": 0.6133333333333333
+        },
+        "confusion": [
+          [
+            20,
+            2,
+            2,
+            7,
+            3,
+            2,
+            4
+          ],
+          [
+            1,
+            24,
+            2,
+            4,
+            2,
+            3,
+            4
+          ],
+          [
+            4,
+            5,
+            14,
+            2,
+            9,
+            6,
+            0
+          ],
+          [
+            6,
+            14,
+            1,
+            7,
+            5,
+            3,
+            4
+          ],
+          [
+            3,
+            4,
+            2,
+            5,
+            13,
+            13,
+            0
+          ],
+          [
+            0,
+            7,
+            3,
+            4,
+            6,
+            20,
+            0
+          ],
+          [
+            1,
+            12,
+            0,
+            2,
+            1,
+            1,
+            23
+          ]
+        ]
+      }
+    }
+  ],
+  "selected_epoch": 9,
+  "stopped_epoch": 10,
+  "early_stopped": false,
+  "smoke_only": false,
+  "selected_validation": {
+    "accuracy": 0.45714285714285713,
+    "macro_f1": 0.45193750859866716,
+    "per_class_f1": {
+      "happiness": 0.575,
+      "sadness": 0.4444444444444444,
+      "surprise": 0.4444444444444444,
+      "anger": 0.21212121212121213,
+      "disgust": 0.43037974683544306,
+      "fear": 0.45977011494252873,
+      "neutral": 0.5974025974025974
+    },
+    "confusion": [
+      [
+        23,
+        4,
+        1,
+        4,
+        3,
+        1,
+        4
+      ],
+      [
+        1,
+        24,
+        2,
+        3,
+        2,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        14,
+        1,
+        8,
+        8,
+        0
+      ],
+      [
+        7,
+        12,
+        1,
+        7,
+        3,
+        5,
+        5
+      ],
+      [
+        4,
+        4,
+        2,
+        4,
+        17,
+        9,
+        0
+      ],
+      [
+        0,
+        8,
+        3,
+        4,
+        5,
+        20,
+        0
+      ],
+      [
+        1,
+        11,
+        0,
+        3,
+        1,
+        1,
+        23
+      ]
+    ]
+  },
+  "test_deferred": true,
+  "test": null,
+  "runtime_seconds": 29878.75737232715,
+  "peak_allocated_gib": 25.232200622558594,
+  "peak_reserved_gib": 46.83984375
+}

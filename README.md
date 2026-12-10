@@ -25,3 +25,7 @@ Use seeds 42, 43, and 44 and a separate output directory for each run. The avail
 ## TSTM archive
 
 The [TSTM code and documentation](TSTM/README.md) cover deterministic skeleton-to-language conversion, aligned numerical motion series, dataset adapters, Base+CNN protocols, and publication figures. [Reproduction instructions](TSTM/REPRODUCE.md) use the archived server data root `/data0/haoxiang/icme/TSTM`. Datasets, caches and weights are not included in Git.
+
+## Qwen3-4B BERD archive
+
+[Code, technical report and reproduction guide](Qwen3-4B/README.md) cover alignment, full-clip task adaptation and120 frozen fusion experiments. Large experimental inputs remain in the shared server directory; see [artifact locations](Qwen3-4B/SERVER_DATA.md).

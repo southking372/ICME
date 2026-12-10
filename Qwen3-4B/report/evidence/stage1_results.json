@@ -1,0 +1,961 @@
+{
+  "recipe": {
+    "mode": "align",
+    "data": "/data/user/hfan870/icme27_llm/tstm_formal_20261128/bundle",
+    "dataset": "berd",
+    "output": "/data/user/hfan870/icme27_llm/berd_qwen3_4b_stage1_mixed300k_20261204/runs/993686_align",
+    "alignment": null,
+    "task_only": false,
+    "projector_lr": null,
+    "defer_test": true,
+    "run_label": "",
+    "llm": "/data/user/hfan870/icme27_llm/models/Qwen3-4B",
+    "llm_kind": "auto",
+    "chronos": "/data/user/hfan870/icme27_llm/models/chronos-t5-large-tstm",
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "epochs": 8,
+    "resume_align": null,
+    "early_stop_patience": 3,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.002,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "max_length": 4096,
+    "align_min_points": 5,
+    "align_max_points": 50,
+    "qa_types": "both",
+    "alignment_qa_cache": "/data/user/hfan870/icme27_llm/berd_qwen3_4b_stage1_mixed300k_20261204/qa_cache_200k",
+    "align_val_metric": "task_macro_loss",
+    "align_sensor_check": 64,
+    "window_points": 32,
+    "stride": null,
+    "seed": 42,
+    "checkpointing": false,
+    "max_steps": 0,
+    "limit_clips": 0,
+    "shuffle_buffer": 200000,
+    "overwrite": false,
+    "channels": [
+      "pelvis_lateral",
+      "pelvis_height",
+      "pelvis_forward",
+      "pelvis_yaw",
+      "pelvis_speed",
+      "trunk_lean",
+      "trunk_inclination",
+      "trunk_lateral_lean",
+      "neck_forward_inclination",
+      "neck_lateral_inclination",
+      "head_torso_forward",
+      "head_torso_lateral",
+      "left_ankle_height",
+      "left_ankle_pelvis_forward",
+      "left_hand_speed",
+      "left_upper_arm_elevation",
+      "left_arm_forward_inclination",
+      "left_arm_outward_inclination",
+      "left_thigh_forward_inclination",
+      "left_thigh_outward_inclination",
+      "left_elbow_flex",
+      "left_knee_flex",
+      "left_hand_head_distance",
+      "left_hand_head_distance_norm",
+      "left_hand_head_forward",
+      "left_hand_head_height",
+      "left_hand_chest_distance",
+      "left_hand_chest_distance_norm",
+      "left_hand_chest_forward",
+      "left_hand_chest_height",
+      "left_hand_midline",
+      "left_wrist_opposite_elbow",
+      "left_wrist_same_knee",
+      "right_ankle_height",
+      "right_ankle_pelvis_forward",
+      "right_hand_speed",
+      "right_upper_arm_elevation",
+      "right_arm_forward_inclination",
+      "right_arm_outward_inclination",
+      "right_thigh_forward_inclination",
+      "right_thigh_outward_inclination",
+      "right_elbow_flex",
+      "right_knee_flex",
+      "right_hand_head_distance",
+      "right_hand_head_distance_norm",
+      "right_hand_head_forward",
+      "right_hand_head_height",
+      "right_hand_chest_distance",
+      "right_hand_chest_distance_norm",
+      "right_hand_chest_forward",
+      "right_hand_chest_height",
+      "right_hand_midline",
+      "right_wrist_opposite_elbow",
+      "right_wrist_same_knee",
+      "hand_gap_m",
+      "hand_gap",
+      "stance_width_m",
+      "stance_width",
+      "ankle_fore_aft_order",
+      "elbow_gap",
+      "knee_gap"
+    ],
+    "classes": [
+      "happiness",
+      "sadness",
+      "surprise",
+      "anger",
+      "disgust",
+      "fear",
+      "neutral"
+    ],
+    "ruleset": "0.11-pilot",
+    "signature": "0e2c6158ac40334be68f2cd725e1449c94646c255e7afe21e90352eda985e8e0",
+    "initial_classifier_sha256": "cc16b3d56fab93cfff1bffe0b171aa320a11d35a3c91f7d1d393ccf344913c2e",
+    "initialization": "alignment_stage",
+    "boundary_policy": "stage_default",
+    "template_sha256": "3a50545673ee520c021e8333e5ac75a92ae42541fdb86cfec8c9a7cb15bf7a61",
+    "fixed_qa_cache": {
+      "format": 2,
+      "dataset": "berd",
+      "qa_types": [
+        "analysis",
+        "summary"
+      ],
+      "seed": 42,
+      "sampling": "uniform paired-window reservoir; retain both tasks; separate RNG per split",
+      "min_points": 5,
+      "max_points": 50,
+      "source_signature": "0e2c6158ac40334be68f2cd725e1449c94646c255e7afe21e90352eda985e8e0",
+      "source_hashes": {
+        "qa.py": "0e7cae41835b86eaeadc7f297154e0f180b5c9cde3d501f6422fe9279603a6ba",
+        "templates.json": "3a50545673ee520c021e8333e5ac75a92ae42541fdb86cfec8c9a7cb15bf7a61"
+      },
+      "channels": [
+        "pelvis_lateral",
+        "pelvis_height",
+        "pelvis_forward",
+        "pelvis_yaw",
+        "pelvis_speed",
+        "trunk_lean",
+        "trunk_inclination",
+        "trunk_lateral_lean",
+        "neck_forward_inclination",
+        "neck_lateral_inclination",
+        "head_torso_forward",
+        "head_torso_lateral",
+        "left_ankle_height",
+        "left_ankle_pelvis_forward",
+        "left_hand_speed",
+        "left_upper_arm_elevation",
+        "left_arm_forward_inclination",
+        "left_arm_outward_inclination",
+        "left_thigh_forward_inclination",
+        "left_thigh_outward_inclination",
+        "left_elbow_flex",
+        "left_knee_flex",
+        "left_hand_head_distance",
+        "left_hand_head_distance_norm",
+        "left_hand_head_forward",
+        "left_hand_head_height",
+        "left_hand_chest_distance",
+        "left_hand_chest_distance_norm",
+        "left_hand_chest_forward",
+        "left_hand_chest_height",
+        "left_hand_midline",
+        "left_wrist_opposite_elbow",
+        "left_wrist_same_knee",
+        "right_ankle_height",
+        "right_ankle_pelvis_forward",
+        "right_hand_speed",
+        "right_upper_arm_elevation",
+        "right_arm_forward_inclination",
+        "right_arm_outward_inclination",
+        "right_thigh_forward_inclination",
+        "right_thigh_outward_inclination",
+        "right_elbow_flex",
+        "right_knee_flex",
+        "right_hand_head_distance",
+        "right_hand_head_distance_norm",
+        "right_hand_head_forward",
+        "right_hand_head_height",
+        "right_hand_chest_distance",
+        "right_hand_chest_distance_norm",
+        "right_hand_chest_forward",
+        "right_hand_chest_height",
+        "right_hand_midline",
+        "right_wrist_opposite_elbow",
+        "right_wrist_same_knee",
+        "hand_gap_m",
+        "hand_gap",
+        "stance_width_m",
+        "stance_width",
+        "ankle_fore_aft_order",
+        "elbow_gap",
+        "knee_gap"
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "surprise",
+        "anger",
+        "disgust",
+        "fear",
+        "neutral"
+      ],
+      "limits": {
+        "train": 200000,
+        "val": 6000
+      },
+      "splits": {
+        "train": {
+          "available": 1024832,
+          "selected": 200000,
+          "unique_pairs": 200000,
+          "available_paired_windows": 512416,
+          "paired_windows": 100000,
+          "task_counts": {
+            "analysis": 100000,
+            "summary": 100000
+          },
+          "selection_fingerprint": "c044879d67f5956debb58d799799ad5f0dca6f445cad418836f9342510060b32",
+          "pool_clips": 3080,
+          "selected_clips": 3080,
+          "pool_channels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "selected_channels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "pool_clip_channel_pairs": 187880,
+          "selected_clip_channel_pairs": 81188,
+          "channel_counts": {
+            "0": 3350,
+            "1": 3214,
+            "2": 3290,
+            "3": 3174,
+            "4": 3278,
+            "5": 3284,
+            "6": 3268,
+            "7": 3220,
+            "8": 3360,
+            "9": 3296,
+            "10": 3220,
+            "11": 3276,
+            "12": 3380,
+            "13": 3218,
+            "14": 3288,
+            "15": 3376,
+            "16": 3240,
+            "17": 3258,
+            "18": 3284,
+            "19": 3340,
+            "20": 3228,
+            "21": 3310,
+            "22": 3318,
+            "23": 3186,
+            "24": 3362,
+            "25": 3398,
+            "26": 3116,
+            "27": 3228,
+            "28": 3162,
+            "29": 3258,
+            "30": 3460,
+            "31": 3270,
+            "32": 3260,
+            "33": 3224,
+            "34": 3334,
+            "35": 3292,
+            "36": 3360,
+            "37": 3336,
+            "38": 3428,
+            "39": 3140,
+            "40": 3286,
+            "41": 3280,
+            "42": 3248,
+            "43": 3322,
+            "44": 3294,
+            "45": 3260,
+            "46": 3296,
+            "47": 3334,
+            "48": 3420,
+            "49": 3198,
+            "50": 3282,
+            "51": 3212,
+            "52": 3222,
+            "53": 3312,
+            "54": 3212,
+            "55": 3270,
+            "56": 3236,
+            "57": 3252,
+            "58": 3154,
+            "59": 3286,
+            "60": 3340
+          },
+          "file": "qatrain.jsonl",
+          "sha256": "c0d978bd9eb85c8a10c06eac121391922d7f1dbe68125cb976c88a34005fbdb2"
+        },
+        "val": {
+          "available": 93146,
+          "selected": 6000,
+          "unique_pairs": 6000,
+          "available_paired_windows": 46573,
+          "paired_windows": 3000,
+          "task_counts": {
+            "analysis": 3000,
+            "summary": 3000
+          },
+          "selection_fingerprint": "943930b19df9b41b8f59cf0673da84f00b96aa2f3fe86cc21bbecdba259f4576",
+          "pool_clips": 280,
+          "selected_clips": 280,
+          "pool_channels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "selected_channels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "pool_clip_channel_pairs": 17080,
+          "selected_clip_channel_pairs": 2798,
+          "channel_counts": {
+            "0": 92,
+            "1": 98,
+            "2": 114,
+            "3": 114,
+            "4": 110,
+            "5": 84,
+            "6": 88,
+            "7": 128,
+            "8": 102,
+            "9": 100,
+            "10": 102,
+            "11": 76,
+            "12": 88,
+            "13": 98,
+            "14": 128,
+            "15": 118,
+            "16": 120,
+            "17": 96,
+            "18": 114,
+            "19": 92,
+            "20": 94,
+            "21": 98,
+            "22": 96,
+            "23": 82,
+            "24": 114,
+            "25": 90,
+            "26": 92,
+            "27": 84,
+            "28": 100,
+            "29": 110,
+            "30": 80,
+            "31": 114,
+            "32": 68,
+            "33": 108,
+            "34": 62,
+            "35": 104,
+            "36": 96,
+            "37": 92,
+            "38": 80,
+            "39": 104,
+            "40": 78,
+            "41": 96,
+            "42": 84,
+            "43": 104,
+            "44": 92,
+            "45": 88,
+            "46": 90,
+            "47": 98,
+            "48": 102,
+            "49": 72,
+            "50": 90,
+            "51": 98,
+            "52": 120,
+            "53": 94,
+            "54": 128,
+            "55": 104,
+            "56": 112,
+            "57": 90,
+            "58": 110,
+            "59": 108,
+            "60": 112
+          },
+          "file": "qaval.jsonl",
+          "sha256": "6d22a8486555e844d3ee55222616b7d5d54a65c02c392535527f924b754ba978"
+        }
+      }
+    },
+    "token_preflight": {
+      "train": {
+        "examples": 200000,
+        "max_tokens": 796
+      },
+      "val": {
+        "examples": 6000,
+        "max_tokens": 581
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "step": 6250,
+      "train_loss": 0.3301968620163202,
+      "validation": {
+        "loss": 0.17698520848488597,
+        "task_macro_loss": 0.17696786333241496,
+        "by_task": {
+          "analysis": {
+            "loss": 0.19017506200937062,
+            "examples": 3000,
+            "answer_tokens": 308786
+          },
+          "summary": {
+            "loss": 0.1637606646554593,
+            "examples": 3000,
+            "answer_tokens": 307976
+          }
+        },
+        "sensor_check": {
+          "analysis": {
+            "examples": 64,
+            "clean_loss": 0.1908803315912913,
+            "masked_loss": 2.214904580991962,
+            "masked_minus_clean": 2.0240242494006706
+          },
+          "summary": {
+            "examples": 64,
+            "clean_loss": 0.15300710130477277,
+            "masked_loss": 2.7588201278637468,
+            "masked_minus_clean": 2.605813026558974
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "step": 12500,
+      "train_loss": 0.16037213929474353,
+      "validation": {
+        "loss": 0.14713279134447507,
+        "task_macro_loss": 0.14711598134295814,
+        "by_task": {
+          "analysis": {
+            "loss": 0.15991569758442134,
+            "examples": 3000,
+            "answer_tokens": 308786
+          },
+          "summary": {
+            "loss": 0.13431626510149494,
+            "examples": 3000,
+            "answer_tokens": 307976
+          }
+        },
+        "sensor_check": {
+          "analysis": {
+            "examples": 64,
+            "clean_loss": 0.1576593907203089,
+            "masked_loss": 2.2173105965870348,
+            "masked_minus_clean": 2.0596512058667256
+          },
+          "summary": {
+            "examples": 64,
+            "clean_loss": 0.12725777114416034,
+            "masked_loss": 2.7368362781319786,
+            "masked_minus_clean": 2.609578506987818
+          }
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "step": 18750,
+      "train_loss": 0.13646806280523538,
+      "validation": {
+        "loss": 0.12712042162417794,
+        "task_macro_loss": 0.1271170735659192,
+        "by_task": {
+          "analysis": {
+            "loss": 0.12966640085947256,
+            "examples": 3000,
+            "answer_tokens": 308786
+          },
+          "summary": {
+            "loss": 0.12456774627236582,
+            "examples": 3000,
+            "answer_tokens": 307976
+          }
+        },
+        "sensor_check": {
+          "analysis": {
+            "examples": 64,
+            "clean_loss": 0.12545812189197802,
+            "masked_loss": 2.4262274708652742,
+            "masked_minus_clean": 2.3007693489732963
+          },
+          "summary": {
+            "examples": 64,
+            "clean_loss": 0.12178962020578254,
+            "masked_loss": 3.13389238052397,
+            "masked_minus_clean": 3.0121027603181876
+          }
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "step": 25000,
+      "train_loss": 0.12361332965135574,
+      "validation": {
+        "loss": 0.12061650696381984,
+        "task_macro_loss": 0.12061764940829059,
+        "by_task": {
+          "analysis": {
+            "loss": 0.11974775269635292,
+            "examples": 3000,
+            "answer_tokens": 308786
+          },
+          "summary": {
+            "loss": 0.12148754612022825,
+            "examples": 3000,
+            "answer_tokens": 307976
+          }
+        },
+        "sensor_check": {
+          "analysis": {
+            "examples": 64,
+            "clean_loss": 0.11900821809098294,
+            "masked_loss": 2.4349343704454824,
+            "masked_minus_clean": 2.3159261523545
+          },
+          "summary": {
+            "examples": 64,
+            "clean_loss": 0.11973943277945497,
+            "masked_loss": 3.3190995876799914,
+            "masked_minus_clean": 3.1993601549005364
+          }
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "step": 31250,
+      "train_loss": 0.11884436301112175,
+      "validation": {
+        "loss": 0.11763735737865079,
+        "task_macro_loss": 0.11764029015723006,
+        "by_task": {
+          "analysis": {
+            "loss": 0.11540717116697786,
+            "examples": 3000,
+            "answer_tokens": 308786
+          },
+          "summary": {
+            "loss": 0.11987340914748225,
+            "examples": 3000,
+            "answer_tokens": 307976
+          }
+        },
+        "sensor_check": {
+          "analysis": {
+            "examples": 64,
+            "clean_loss": 0.11295982051226071,
+            "masked_loss": 2.3277170626162684,
+            "masked_minus_clean": 2.2147572421040076
+          },
+          "summary": {
+            "examples": 64,
+            "clean_loss": 0.11879943160850233,
+            "masked_loss": 3.173150550471492,
+            "masked_minus_clean": 3.0543511188629897
+          }
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "step": 37500,
+      "train_loss": 0.11512473668068647,
+      "validation": {
+        "loss": 0.11531240405968489,
+        "task_macro_loss": 0.11531494568717074,
+        "by_task": {
+          "analysis": {
+            "loss": 0.11337966266071617,
+            "examples": 3000,
+            "answer_tokens": 308786
+          },
+          "summary": {
+            "loss": 0.1172502287136253,
+            "examples": 3000,
+            "answer_tokens": 307976
+          }
+        },
+        "sensor_check": {
+          "analysis": {
+            "examples": 64,
+            "clean_loss": 0.11091232232185591,
+            "masked_loss": 2.361209552836632,
+            "masked_minus_clean": 2.2502972305147764
+          },
+          "summary": {
+            "examples": 64,
+            "clean_loss": 0.1163895061490395,
+            "masked_loss": 3.3319327030888846,
+            "masked_minus_clean": 3.215543196939845
+          }
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "step": 43750,
+      "train_loss": 0.11256011760473252,
+      "validation": {
+        "loss": 0.11396194721068459,
+        "task_macro_loss": 0.1139648869124113,
+        "by_task": {
+          "analysis": {
+            "loss": 0.11172649639837308,
+            "examples": 3000,
+            "answer_tokens": 308786
+          },
+          "summary": {
+            "loss": 0.11620327742644951,
+            "examples": 3000,
+            "answer_tokens": 307976
+          }
+        },
+        "sensor_check": {
+          "analysis": {
+            "examples": 64,
+            "clean_loss": 0.10791062103144487,
+            "masked_loss": 2.4285027426055565,
+            "masked_minus_clean": 2.3205921215741117
+          },
+          "summary": {
+            "examples": 64,
+            "clean_loss": 0.11515987252481226,
+            "masked_loss": 3.3526455431229767,
+            "masked_minus_clean": 3.2374856705981645
+          }
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "step": 50000,
+      "train_loss": 0.11084665060013532,
+      "validation": {
+        "loss": 0.11394142282347669,
+        "task_macro_loss": 0.11394429965588582,
+        "by_task": {
+          "analysis": {
+            "loss": 0.11175378001351208,
+            "examples": 3000,
+            "answer_tokens": 308786
+          },
+          "summary": {
+            "loss": 0.11613481929825957,
+            "examples": 3000,
+            "answer_tokens": 307976
+          }
+        },
+        "sensor_check": {
+          "analysis": {
+            "examples": 64,
+            "clean_loss": 0.10745400143383083,
+            "masked_loss": 2.4757182202383463,
+            "masked_minus_clean": 2.3682642188045158
+          },
+          "summary": {
+            "examples": 64,
+            "clean_loss": 0.11482867130420753,
+            "masked_loss": 3.4150713414179217,
+            "masked_minus_clean": 3.3002426701137137
+          }
+        }
+      }
+    }
+  ],
+  "selected_epoch": 8,
+  "stopped_epoch": 8,
+  "early_stopped": false,
+  "smoke_only": false,
+  "selected_validation": {
+    "loss": 0.11394142282347669,
+    "task_macro_loss": 0.11394429965588582,
+    "by_task": {
+      "analysis": {
+        "loss": 0.11175378001351208,
+        "examples": 3000,
+        "answer_tokens": 308786
+      },
+      "summary": {
+        "loss": 0.11613481929825957,
+        "examples": 3000,
+        "answer_tokens": 307976
+      }
+    },
+    "sensor_check": {
+      "analysis": {
+        "examples": 64,
+        "clean_loss": 0.10745400143383083,
+        "masked_loss": 2.4757182202383463,
+        "masked_minus_clean": 2.3682642188045158
+      },
+      "summary": {
+        "examples": 64,
+        "clean_loss": 0.11482867130420753,
+        "masked_loss": 3.4150713414179217,
+        "masked_minus_clean": 3.3002426701137137
+      }
+    }
+  },
+  "test_deferred": true,
+  "test": null,
+  "runtime_seconds": 41019.74904442206,
+  "peak_allocated_gib": 38.18822622299194,
+  "peak_reserved_gib": 78.40625
+}

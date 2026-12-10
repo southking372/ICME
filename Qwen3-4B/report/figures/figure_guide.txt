@@ -1,0 +1,19 @@
+Qwen3-4B 技术报告：图表使用说明
+
+所有图提供 PNG（240 dpi）与 SVG（可缩放，保留文本）；正文建议优先使用 SVG。图中数值单位：损失为交叉熵，分类指标为百分比。全部曲线从原始结果 JSON 生成；精确源路径、SHA256、中文图注和统计口径见同目录 plot_manifest.json。复现脚本：../scripts/build_figures.py。
+
+正文图（仅 Qwen3-4B）
+1. main_01_stage1_learning：8 轮 alignment 的训练损失，以及完整验证集 analysis、summary 和二任务等权平均损失；圈出按任务平均验证损失选定的第 8 轮。训练损失为微批平均，验证损失按答案 token 汇总，因此两者不是相同加权口径。
+2. main_02_sensor_masking：analysis/summary 各固定 64 条验证 QA 的诊断；比较传感输入正常与全部传感观测遮蔽后的答案损失，纵轴为对数。此子集不同于完整验证集，能够支持对传感器输入的依赖，不能单独证明情绪语义忠实性或无信息泄漏。
+3. main_03_stage2_learning：full-clip 分类训练交叉熵与完整 VAL accuracy/macro-F1；虚线标注按 VAL macro-F1 选定的第 9 轮（45.1938%）。该次上游训练没有独立 TEST 结果，图中右侧不是测试集表现。
+4. main_04_layer_selection：每层 3 骨架 × 3 种子（42–44）共 9 个 VAL 最优轮指标，点形区分骨架，粗横线表示 9 项等权均值。L27 的 60.2069% 最高，因此选 L27。图中没有 TEST 选层，种子45–51不参与选层；但42–44也包括在最终10种子报告内，选层与报告种子不完全独立。
+5. main_05_fusion_trajectories：3 骨架 × 4 层的完整 60 轮融合头轨迹，左列 VAL、右列 TEST。每条线为种子42–51的逐轮均值，阴影为样本标准差（ddof=1）。TEST仅为诊断，不用于选层或选轮。逐轮TEST均值不是各种子分别VAL选轮后的最终TEST均值。
+6. main_06_final_test：12组融合头最终结果，每个种子先按各自VAL macro-F1选择最早最优轮，再取该轮TEST macro-F1；点为10种子均值，误差条为样本标准差。紫色L27为VAL选中层。误差条刻画同一主体划分下融合头种子差异，不代表新主体总体置信区间。
+
+只供最后讨论章节
+7. discussion_only_07_cross_model：旧 Qwen3.5-4B L24（窗口）、新 Qwen3-4B L27（完整clip）和 Qwen3-0.6B L19（完整clip）各10融合头种子的VAL选轮后TEST均值±样本标准差。模型、alignment配方、窗口、更新预算和选层范围同时变化，不可据此认定某一模型底座或窗口策略具有因果优势；旧层选择兼用BERD+KDAE，新层选择只用BERD。禁止放入正文Qwen3-4B结果章节。
+
+复现图表
+PowerShell 设置 PYTHONPATH=D:/icme27/.deps/report_artifacts，再用 bundled Python 执行 scripts/build_figures.py。运行后重建7组PNG/SVG和plot_manifest.json。qa_contact_sheet.jpg为人工排版检查预览，不属于正式研究图。
+
+可移植性：所有绘图输入位于report/evidence；source_manifest.json保留原始来源和SHA。运行前自动校验SHA。plot_manifest中的图和输入路径相对报告根目录，无需原D:/icme27/out历史目录。

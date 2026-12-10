@@ -1,0 +1,48 @@
+{
+  "trend_questions": [
+    "For {channel} from {start} to {end}, describe each interval where the trend changes.",
+    "What temporal trend intervals appear in {channel} between {start} and {end}?",
+    "Identify the start and end of each distinct trend in {channel} over {start}–{end}.",
+    "How does {channel} evolve from {start} through {end}? Give the intervals for each trend.",
+    "Segment the {channel} series from {start} to {end} into intervals of consistent trend.",
+    "Which time intervals show distinct trends in {channel} during {start} to {end}?"
+  ],
+  "summary_questions": [
+    "Summarize {channel} from {start} to {end}, including trend counts, durations, and overall trend.",
+    "For {channel} over {start}–{end}, report the trend intervals, their counts and durations, and the overall trend.",
+    "Give a concise summary of {channel} between {start} and {end}, with counts, durations, and overall trend.",
+    "What are the trends in {channel} from {start} to {end}, how many occur, how long do they last, and what is the overall trend?",
+    "Describe {channel} over {start} to {end} by trend type, count, duration, and overall direction.",
+    "Summarize the trend distribution for {channel} from {start} through {end}, including counts, durations, and overall trend."
+  ],
+  "trend_segments": [
+    "From {start} to {end}: {trend}.",
+    "{start}–{end}: trend is {trend}.",
+    "The trend over {start} to {end} is {trend}.",
+    "Trend: {trend} ({start} through {end})."
+  ],
+  "trend_counts": [
+    "{trend}: {count} interval(s).",
+    "There are {count} {trend} interval(s).",
+    "Count for {trend} trends: {count}.",
+    "{count} interval(s) have trend {trend}."
+  ],
+  "summary_intro": [
+    "Summary for {channel} from {start} to {end}:",
+    "For {channel} over {start}–{end}, the computed summary is:",
+    "Trend summary ({channel}, {start} through {end}):",
+    "The following summarizes {channel} between {start} and {end}:"
+  ],
+  "summary_durations": [
+    "{trend} intervals last {duration} in total.",
+    "Total duration for {trend} trends: {duration}.",
+    "Combined duration of {trend} intervals: {duration}.",
+    "Duration ({trend}): {duration}."
+  ],
+  "summary_overall": [
+    "Overall trend: {trend}.",
+    "The overall trend is {trend}.",
+    "Across the full interval, the trend is {trend}.",
+    "Overall, {trend}."
+  ]
+}
