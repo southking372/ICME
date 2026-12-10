@@ -1,0 +1,7 @@
+{
+  "left_ankle_height": {"enabled": true},
+  "right_ankle_height": {"enabled": true},
+  "trunk_inclination": {"enabled": true},
+  "left_hand_chest_forward": {"enabled": true},
+  "right_hand_chest_forward": {"enabled": true}
+}

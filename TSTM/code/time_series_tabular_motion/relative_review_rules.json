@@ -1,0 +1,8 @@
+{
+  "left_hand_chest_forward": {"enabled": true},
+  "right_hand_chest_forward": {"enabled": true},
+  "head_torso_forward": {"enabled": true},
+  "head_torso_lateral": {"enabled": true},
+  "left_ankle_pelvis_forward": {"enabled": true},
+  "right_ankle_pelvis_forward": {"enabled": true}
+}

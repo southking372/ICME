@@ -1,0 +1,8 @@
+{
+  "left_wrist_opposite_elbow": {"enabled": true, "report_trend": false},
+  "right_wrist_opposite_elbow": {"enabled": true, "report_trend": false},
+  "left_wrist_same_knee": {"enabled": true, "report_trend": false},
+  "right_wrist_same_knee": {"enabled": true, "report_trend": false},
+  "ankle_fore_aft_order": {"enabled": true},
+  "elbow_gap": {"enabled": true}
+}

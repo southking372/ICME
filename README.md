@@ -21,3 +21,7 @@ python train.py --slim external/SLiM --mode progressive --seed 42 --output runs/
 ```
 
 Use seeds 42, 43, and 44 and a separate output directory for each run. The available modes are `scratch`, `probe`, `full`, `partial`, and `progressive`. The default run uses progressive unfreezing and the [NTU-60 XSub checkpoint](https://huggingface.co/JeonghyeokDo/SLiM/tree/6b3e488/ntu60_xsub). Use `--weights` to load a local copy. The run saves the best validation checkpoint and evaluates the held-out actors once.
+
+## TSTM archive
+
+The [TSTM code and documentation](TSTM/README.md) cover deterministic skeleton-to-language conversion, aligned numerical motion series, dataset adapters, Base+CNN protocols, and publication figures. [Reproduction instructions](TSTM/REPRODUCE.md) use the archived server data root `/data0/haoxiang/icme/TSTM`. Datasets, caches and weights are not included in Git.
