@@ -2,6 +2,8 @@
 
 This experiment transfers the NTU-60 XSub SLiM encoder to seven-class bodily emotion recognition on KDAE.
 
+Research notes on direct motion-language representations for emotion recognition are collected in [docs/research](docs/research/README.md). These notes describe a proposed research direction; the runnable baseline below remains the SLiM transfer experiment.
+
 Install the dependencies and check out the [official SLiM encoder](https://github.com/KAIST-VICLab/SLiM) at the version used in the experiment.
 
 ```sh
